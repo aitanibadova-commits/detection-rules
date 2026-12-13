@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: |
+          sudo apt-get update && sudo apt-get install -y mingw-w64
+          pip install -r requirements.txt
+      - name: Tests (YARA samples, near misses, false positives on system files; Sigma events)
+        run: pytest -v
+      - name: sigma check (all validators, including ATT&CK tags)
+        run: sigma check --fail-on-error --fail-on-issues sigma/
+      - name: Convert to Splunk and Elasticsearch
+        run: |
+          mkdir -p queries
+          sigma convert -t splunk -p sysmon sigma/windows > queries/windows.splunk.spl
+          sigma convert -t lucene -p ecs_windows sigma/windows > queries/windows.lucene.txt
+          sigma convert -t splunk --without-pipeline sigma/linux > queries/linux.splunk.spl
+          sigma convert -t lucene --without-pipeline sigma/linux > queries/linux.lucene.txt
+          wc -l queries/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: queries
+          path: queries/

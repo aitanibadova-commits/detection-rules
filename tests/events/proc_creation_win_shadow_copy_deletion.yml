@@ -1,0 +1,14 @@
+match:
+- Image: C:\Windows\System32\vssadmin.exe
+  CommandLine: vssadmin.exe Delete Shadows /All /Quiet
+- Image: C:\Windows\System32\wbem\wmic.exe
+  CommandLine: wmic shadowcopy delete
+- Image: C:\Windows\System32\bcdedit.exe
+  CommandLine: bcdedit /set {default} recoveryenabled No
+- Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+  CommandLine: powershell Get-WmiObject Win32_ShadowCopy | ForEach-Object { $_.Delete() }
+no_match:
+- Image: C:\Windows\System32\vssadmin.exe
+  CommandLine: vssadmin list shadows
+- Image: C:\Windows\System32\wbadmin.exe
+  CommandLine: 'wbadmin start backup -backupTarget:E:'

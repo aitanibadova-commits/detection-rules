@@ -1,0 +1,48 @@
+title: PowerShell Encoded Command That Downloads or Evaluates Code
+id: b569784d-954f-412c-9724-f3662b06a596
+status: experimental
+description: |
+    Detects PowerShell started with -EncodedCommand (or an abbreviation) whose UTF-16 payload
+    contains download or code-evaluation keywords. Attackers encode commands to hide them from
+    simple command-line inspection; the keywords are matched inside the base64 text at every offset.
+references:
+    - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pwsh
+author: Maga
+date: 2026-12-13
+tags:
+    - attack.execution
+    - attack.t1059.001
+    - attack.defense-evasion
+    - attack.t1027.010
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        - Image|endswith:
+              - '\powershell.exe'
+              - '\pwsh.exe'
+        - OriginalFileName:
+              - 'PowerShell.EXE'
+              - 'pwsh.dll'
+    selection_flag:
+        CommandLine|windash|contains:
+            - ' -e '
+            - ' -en '
+            - ' -enc '
+            - ' -enco'
+            - ' -ec '
+    selection_payload:
+        CommandLine|wide|base64offset|contains:
+            - 'DownloadString'
+            - 'DownloadFile'
+            - 'Net.WebClient'
+            - 'Invoke-WebRequest'
+            - 'Invoke-Expression'
+            - 'IEX ('
+            - 'FromBase64String'
+            - 'Start-BitsTransfer'
+    condition: all of selection_*
+falsepositives:
+    - Management tools that pass encoded scripts which download content; review the decoded command
+level: high

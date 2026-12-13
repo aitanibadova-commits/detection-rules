@@ -1,0 +1,33 @@
+title: Crontab Entry Added From the Command Line
+id: 9f6e7ee3-d5ea-4371-8e8a-6d9bf3984a35
+status: experimental
+description: Detects a shell command that appends a job to a crontab or cron directory, for example "(crontab -l; echo '* * * * * ...') | crontab -" or "echo ... >> /etc/crontab".
+references:
+    - https://attack.mitre.org/techniques/T1053/003/
+author: Maga
+date: 2026-12-13
+tags:
+    - attack.persistence
+    - attack.execution
+    - attack.t1053.003
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_pipe:
+        CommandLine|contains|all:
+            - 'crontab -l'
+            - 'echo'
+            - '| crontab'
+    selection_append:
+        CommandLine|contains|all:
+            - 'echo '
+            - '>>'
+        CommandLine|contains:
+            - '/etc/crontab'
+            - '/etc/cron.d/'
+            - '/var/spool/cron/'
+    condition: 1 of selection_*
+falsepositives:
+    - Provisioning scripts; these usually run from configuration management, not interactive shells
+level: medium

@@ -1,0 +1,42 @@
+title: Office Application Starts a Shell or Script Host
+id: 0bfbd2b4-82a0-45d1-9d60-f4650e38a3a6
+status: experimental
+description: Detects Word, Excel, PowerPoint, Outlook or Access starting a command shell, PowerShell, a script host or a LOLBin, the usual next step of a malicious macro or document exploit.
+references:
+    - https://attack.mitre.org/techniques/T1204/002/
+author: Maga
+date: 2026-12-13
+tags:
+    - attack.execution
+    - attack.t1204.002
+    - attack.t1059
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '\WINWORD.EXE'
+            - '\EXCEL.EXE'
+            - '\POWERPNT.EXE'
+            - '\OUTLOOK.EXE'
+            - '\MSACCESS.EXE'
+            - '\MSPUB.EXE'
+            - '\EQNEDT32.EXE'
+    selection_child:
+        Image|endswith:
+            - '\cmd.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\wscript.exe'
+            - '\cscript.exe'
+            - '\mshta.exe'
+            - '\rundll32.exe'
+            - '\regsvr32.exe'
+            - '\certutil.exe'
+            - '\bitsadmin.exe'
+            - '\schtasks.exe'
+    condition: all of selection_*
+falsepositives:
+    - Add-ins or documents that legitimately start helper processes; baseline them per environment
+level: high

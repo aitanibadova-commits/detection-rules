@@ -1,0 +1,8 @@
+yara-python>=4.5
+pysigma>=0.11
+sigma-cli>=1.0
+pysigma-backend-splunk
+pysigma-backend-elasticsearch
+pysigma-pipeline-sysmon
+pytest>=8
+pyyaml>=6

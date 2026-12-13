@@ -1,0 +1,8 @@
+match:
+- Image: C:\Windows\System32\mshta.exe
+  CommandLine: mshta.exe https://example.com/a.hta
+- Image: C:\Windows\System32\mshta.exe
+  CommandLine: mshta vbscript:Execute("CreateObject(""WScript.Shell"").Run ""calc"":close")
+no_match:
+- Image: C:\Windows\System32\mshta.exe
+  CommandLine: mshta.exe C:\Program Files\Vendor\setup.hta

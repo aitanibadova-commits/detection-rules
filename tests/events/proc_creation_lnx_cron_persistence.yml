@@ -1,0 +1,10 @@
+match:
+- Image: /usr/bin/bash
+  CommandLine: bash -c (crontab -l; echo '*/5 * * * * /tmp/.x/run') | crontab -
+- Image: /usr/bin/sh
+  CommandLine: sh -c echo '* * * * * root /var/tmp/u' >> /etc/crontab
+no_match:
+- Image: /usr/bin/crontab
+  CommandLine: crontab -l
+- Image: /usr/bin/bash
+  CommandLine: bash -c echo done >> /var/log/job.log

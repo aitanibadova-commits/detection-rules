@@ -1,0 +1,10 @@
+match:
+- Image: C:\Windows\System32\reg.exe
+  CommandLine: reg add HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v Updater /t REG_SZ /d C:\Users\Public\u.exe /f
+- Image: C:\Windows\SysWOW64\reg.exe
+  CommandLine: REG ADD "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce" /v x /d y
+no_match:
+- Image: C:\Windows\System32\reg.exe
+  CommandLine: reg query HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+- Image: C:\Windows\System32\reg.exe
+  CommandLine: reg add HKCU\Software\Vendor\App /v Theme /d dark

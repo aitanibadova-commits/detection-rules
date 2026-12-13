@@ -1,0 +1,28 @@
+title: Run Key Added With reg.exe
+id: 248cac3f-5642-4e43-aabd-6b0b7d734579
+status: experimental
+description: Detects reg.exe adding a value under a Run or RunOnce key, a common way to start a program at every logon.
+references:
+    - https://attack.mitre.org/techniques/T1547/001/
+author: Maga
+date: 2026-12-13
+tags:
+    - attack.persistence
+    - attack.t1547.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        - Image|endswith: '\reg.exe'
+        - OriginalFileName: 'reg.exe'
+    selection_add:
+        CommandLine|contains: ' add '
+    selection_key:
+        CommandLine|contains:
+            - '\CurrentVersion\Run'
+            - '\CurrentVersion\Policies\Explorer\Run'
+    condition: all of selection_*
+falsepositives:
+    - Software installers and administrators configuring startup programs
+level: medium

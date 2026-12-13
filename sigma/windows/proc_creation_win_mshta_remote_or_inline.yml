@@ -1,0 +1,28 @@
+title: Mshta Runs Remote or Inline Script
+id: 6f52da70-41c2-4e34-8b23-94e3f6ecedac
+status: experimental
+description: Detects mshta.exe loading an HTA from a URL or executing inline javascript or vbscript.
+references:
+    - https://lolbas-project.github.io/lolbas/Binaries/Mshta/
+author: Maga
+date: 2026-12-13
+tags:
+    - attack.defense-evasion
+    - attack.t1218.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        - Image|endswith: '\mshta.exe'
+        - OriginalFileName: 'MSHTA.EXE'
+    selection_arg:
+        CommandLine|contains:
+            - 'http://'
+            - 'https://'
+            - 'javascript:'
+            - 'vbscript:'
+    condition: all of selection_*
+falsepositives:
+    - Legacy intranet applications delivered as HTA
+level: high

@@ -1,0 +1,33 @@
+title: Scheduled Task Created to Run From a User-Writable Folder
+id: 68d32306-3e62-4efe-80cd-6adfe13c61bb
+status: experimental
+description: Detects schtasks /create with a task action in AppData, Temp, Public or ProgramData, where malware places its persistence binaries.
+references:
+    - https://attack.mitre.org/techniques/T1053/005/
+author: Maga
+date: 2026-12-13
+tags:
+    - attack.persistence
+    - attack.execution
+    - attack.t1053.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        - Image|endswith: '\schtasks.exe'
+        - OriginalFileName: 'schtasks.exe'
+    selection_create:
+        CommandLine|windash|contains: '/create'
+    selection_path:
+        CommandLine|contains:
+            - '\AppData\'
+            - '\Temp\'
+            - '%TEMP%'
+            - '%APPDATA%'
+            - '\Users\Public\'
+            - '\ProgramData\'
+    condition: all of selection_*
+falsepositives:
+    - Per-user updaters (browsers, chat clients) that install tasks pointing into AppData
+level: medium
