@@ -11,8 +11,8 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - name: Install
@@ -31,7 +31,7 @@ jobs:
           sigma convert -t splunk --without-pipeline sigma/linux > queries/linux.splunk.spl
           sigma convert -t lucene --without-pipeline sigma/linux > queries/linux.lucene.txt
           wc -l queries/*
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: queries
           path: queries/
